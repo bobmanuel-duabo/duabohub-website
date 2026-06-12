@@ -4,424 +4,395 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DUABO HUB Tech Solutions</title>
+  <title>DUABO HUB – Tech Solutions</title>
   <meta name="description"
-    content="Duabo Hub Tech Solutions – Website & App Development, Automation, AI, Data Analysis, and Cybersecurity.">
+    content="Duabo Hub Tech Solutions — Website & App Development, Automation, AI, Data Analysis, and Cybersecurity in Port Harcourt, Nigeria.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap"
     rel="stylesheet">
   <style>
-    /* -------------------------------------------------------------------------- */
-    /* DESIGN TOKENS                               */
-    /* -------------------------------------------------------------------------- */
-
     :root {
-      /* Colors */
       --gold: #C8981F;
-      --gold-light: #E4BB4A;
+      --gold-light: #E4B84A;
       --gold-pale: #F5E6B8;
       --gold-dim: rgba(200, 152, 31, 0.15);
-
-      --bg-dark: #0B0F19;
-      --bg-card: #161F30;
-      --text-main: #F3F4F6;
-      --text-muted: #9CA3AF;
-
-      /* Typography */
-      --font-main: 'Plus Jakarta Sans', sans-serif;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 16px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --nav-h: 72px;
     }
 
-    /* -------------------------------------------------------------------------- */
-    /* RESET & BASE                                 */
-    /* -------------------------------------------------------------------------- */
+    [data-theme="dark"] {
+      --bg: #0A0A0C;
+      --bg2: #111114;
+      --bg3: #18181C;
+      --bg4: #1E1E24;
+      --border: rgba(255, 255, 255, 0.07);
+      --border-gold: rgba(200, 152, 31, 0.25);
+      --text: #F2F0EC;
+      --text-2: #A8A4A0;
+      --text-3: #5C5856;
+    }
 
-    * {
+    [data-theme="light"] {
+      --bg: #F8F7F4;
+      --bg2: #FFFFFF;
+      --bg3: #F0EEE9;
+      --bg4: #E8E5DE;
+      --border: rgba(0, 0, 0, 0.08);
+      --border-gold: rgba(200, 152, 31, 0.3);
+      --text: #14130F;
+      --text-2: #6B6460;
+      --text-3: #B0ACA8;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
     }
 
     body {
-      font-family: var(--font-main);
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      line-height: 1.6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
       overflow-x: hidden;
+      transition: background 0.3s, color 0.3s;
     }
 
-    a {
-      text-decoration: none;
-      color: inherit;
+    .container {
+      width: 92%;
+      max-width: 1200px;
+      margin: 0 auto;
     }
 
-    ul {
-      list-style: none;
+    .section-pad {
+      padding: 100px 0;
     }
 
-    /* -------------------------------------------------------------------------- */
-    /* NAVIGATION                                 */
-    /* -------------------------------------------------------------------------- */
-
-    .navbar {
-      display: flex;
-      justify-content: space-between;
+    .eyebrow {
+      display: inline-flex;
       align-items: center;
-      padding: 1.5rem 5%;
-      position: fixed;
-      width: 100%;
-      top: 0;
-      z-index: 1000;
-      background: rgba(11, 15, 25, 0.8);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    .logo {
+      gap: 10px;
+      font-size: 11px;
       font-weight: 700;
-      font-size: 1.4rem;
-      letter-spacing: 1px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
     }
 
-    .logo span {
+    .eyebrow::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--gold);
+    }
+
+    .display-xl {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.6rem, 5.5vw, 4.8rem);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+    }
+
+    .display-lg {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .display-xl em,
+    .display-lg em {
+      font-style: italic;
       color: var(--gold);
+    }
+
+    .body-lead {
+      font-size: 1.05rem;
+      color: var(--text-2);
+      line-height: 1.8;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: all 0.2s var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(200, 152, 31, 0.35);
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(200, 152, 31, 0.45);
+    }
+
+    .btn-ghost {
+      color: var(--text-2);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    #navbar.scrolled {
+      background: var(--bg);
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    .nav-inner {
+      width: 92%;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      gap: 2px;
+    }
+
+    .nav-logo-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+    }
+
+    .nav-logo-tag {
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-3);
     }
 
     .nav-links {
       display: flex;
-      gap: 2rem;
+      align-items: center;
+      gap: 36px;
     }
 
     .nav-links a {
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      transition: color 0.3s ease;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-2);
+      transition: color 0.2s;
     }
 
     .nav-links a:hover {
-      color: var(--gold-light);
-    }
-
-    .nav-btn {
-      background: transparent;
-      border: 1px solid var(--gold);
       color: var(--gold);
-      padding: 0.6rem 1.2rem;
-      border-radius: 6px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all 0.3s ease;
     }
 
-    .nav-btn:hover {
-      background: var(--gold);
-      color: var(--bg-dark);
-      box-shadow: 0 0 15px var(--gold-dim);
-    }
-
-    /* -------------------------------------------------------------------------- */
-    /* HERO SECTION                                */
-    /* -------------------------------------------------------------------------- */
-
-    .hero {
-      min-height: 100vh;
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
       display: flex;
       align-items: center;
-      padding: 0 5%;
-      margin-top: 4rem;
-      background: radial-gradient(circle at 80% 20%, var(--gold-dim) 0%, transparent 50%);
+      justify-content: center;
+      color: var(--text-2);
+      background: var(--bg2);
     }
 
-    .hero-content {
-      max-width: 700px;
-    }
-
-    .badge {
-      display: inline-block;
-      background: var(--gold-dim);
-      color: var(--gold-light);
-      padding: 0.4rem 1rem;
-      border-radius: 50px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 1.5rem;
-      border: 1px solid rgba(200, 152, 31, 0.3);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .hero h1 {
-      font-size: 3.5rem;
-      font-weight: 700;
-      line-height: 1.2;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero h1 span {
-      background: linear-gradient(135deg, var(--gold-pale) 0%, var(--gold) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero p {
-      font-size: 1.15rem;
-      color: var(--text-muted);
-      margin-bottom: 2.5rem;
-      max-width: 600px;
-    }
-
-    .cta-group {
-      display: flex;
-      gap: 1rem;
-    }
-
-    .btn-primary {
-      background: var(--gold);
-      color: var(--bg-dark);
-      padding: 0.8rem 2rem;
-      border-radius: 6px;
-      font-weight: 600;
-      transition: all 0.3s ease;
-      border: 1px solid var(--gold);
-    }
-
-    .btn-primary:hover {
-      background: var(--gold-light);
-      border-color: var(--gold-light);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 20px rgba(200, 152, 31, 0.2);
-    }
-
-    .btn-secondary {
-      background: transparent;
-      color: var(--text-main);
-      padding: 0.8rem 2rem;
-      border-radius: 6px;
-      font-weight: 600;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      transition: all 0.3s ease;
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--text-main);
-      transform: translateY(-2px);
-    }
-
-    /* -------------------------------------------------------------------------- */
-    /* SERVICES SECTION                              */
-    /* -------------------------------------------------------------------------- */
-
-    .services {
-      padding: 8rem 5%;
-      background: #0d1321;
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 600px;
-      margin: 0 auto 5rem auto;
-    }
-
-    .section-header h2 {
-      font-size: 2.5rem;
-      margin-bottom: 1rem;
-    }
-
-    .section-header h2 span {
-      color: var(--gold);
-    }
-
-    .section-header p {
-      color: var(--text-muted);
-    }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
-    }
-
-    .service-card {
-      background: var(--bg-card);
-      padding: 2.5rem;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.03);
-      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    #hero {
+      padding-top: calc(var(--nav-h) + 60px);
+      padding-bottom: 80px;
       position: relative;
       overflow: hidden;
     }
 
-    .service-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: radial-gradient(800px circle at var(--x, 0px) var(--y, 0px), rgba(200, 152, 31, 0.08), transparent 40%);
-      z-index: 1;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.5s ease;
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 480px;
+      gap: 60px;
+      align-items: center;
     }
 
-    .service-card:hover::before {
-      opacity: 1;
+    .hero-content h1 {
+      margin-bottom: 24px;
+    }
+
+    .hero-content p {
+      margin-bottom: 36px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .service-card {
+      background: var(--bg2);
+      padding: 40px 36px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      transition: transform 0.2s;
     }
 
     .service-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(200, 152, 31, 0.3);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      transform: translateY(-4px);
+      border-color: var(--border-gold);
     }
 
-    .icon-wrapper {
-      width: 60px;
-      height: 60px;
-      background: rgba(255, 255, 255, 0.03);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 1.5rem;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: all 0.3s ease;
+    .service-icon-wrap {
+      font-size: 24px;
+      margin-bottom: 16px;
     }
 
-    .service-card:hover .icon-wrapper {
-      background: var(--gold-dim);
-      border-color: var(--gold);
+    .service-link {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      margin-top: 12px;
+      display: inline-block;
     }
 
-    .icon-wrapper svg {
-      width: 28px;
-      height: 28px;
-      fill: none;
-      stroke: var(--gold-light);
-      stroke-width: 1.75;
-    }
-
-    .service-card h3 {
-      font-size: 1.3rem;
-      margin-bottom: 1rem;
-      font-weight: 600;
-    }
-
-    .service-card p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    /* -------------------------------------------------------------------------- */
-    /* RESPONSIVENESS                               */
-    /* -------------------------------------------------------------------------- */
-
-    @media (max-width: 768px) {
-      .navbar {
-        padding: 1rem 5%;
-      }
-
-      .nav-links,
-      .nav-btn {
-        display: none;
-        /* Add mobile hamburger logic here later */
-      }
-
-      .hero h1 {
-        font-size: 2.5rem;
-      }
-
-      .cta-group {
-        flex-direction: column;
-      }
-
-      .btn-primary,
-      .btn-secondary {
-        text-align: center;
-      }
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+      text-align: center;
+      color: var(--text-3);
+      font-size: 14px;
     }
   </style>
 </head>
 
 <body>
 
-  <nav class="navbar">
-    <div class="logo">DUABO<span>HUB</span></div>
-    <ul class="nav-links">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#portfolio">Portfolio</a></li>
-      <li><a href="#about">About</a></li>
-    </ul>
-    <button class="nav-btn">Get Started</button>
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-name">Duabo Hub</div>
+        <div class="nav-logo-tag">Tech Solutions</div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">Why Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions" style="display: flex; gap: 10px; align-items: center;">
+        <button class="theme-toggle" id="themeToggle">☀️</button>
+        <a href="contact.html" class="btn btn-gold">Get Started</a>
+      </div>
+    </div>
   </nav>
 
-  <section class="hero" id="home">
-    <div class="hero-content">
-      <span class="badge">Next-Gen Tech Partners</span>
-      <h1>We Build Intelligent <span>Digital Solutions</span> For Modern Businesses</h1>
-      <p>From custom web and application development to automation engineering and AI deployment. We bring
-        enterprise-grade technical engineering to your fingertips.</p>
-      <div class="cta-group">
-        <a href="#services" class="btn-primary">Our Services</a>
-        <a href="#contact" class="btn-secondary">Let's Talk</a>
+  <section id="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="eyebrow">Port Harcourt, Nigeria</div>
+          <h1 class="display-xl">Smart Solutions.<br><em>Real Results.</em></h1>
+          <p class="body-lead">We help businesses grow with innovative technology, intelligent automation, and secure
+            digital solutions.</p>
+          <div class="hero-btns">
+            <a href="contact.html" class="btn btn-gold">Start a Project →</a>
+            <a href="services.html" class="btn btn-ghost">Explore Services</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="services" id="services">
-    <div class="section-header">
-      <h2>Core <span>Expertise</span></h2>
-      <p>Tailored high-performance services built to handle growth and drive efficiency.</p>
-    </div>
-
-    <div class="services-grid">
-      <div class="service-card">
-        <div class="icon-wrapper">
-          <svg viewBox="0 0 24 24">
-            <path d="M16.5 9.4 12 14.1l-4.5-4.7M3 5h18v14H3z" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
+  <section class="section-pad" style="background: var(--bg2);">
+    <div class="container">
+      <h2 class="display-lg">Core <em>Expertise</em></h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon-wrap">🌐</div>
+          <h3>Website &amp; App Development</h3>
+          <p>Custom software systems built with modern frameworks and engineered for scale.</p>
+          <a href="services.html#web" class="service-link">Learn More →</a>
         </div>
-        <h3>Web & App Development</h3>
-        <p>Blazing fast, highly scalable websites and native applications engineered with modern robust frameworks.</p>
-      </div>
-
-      <div class="service-card">
-        <div class="icon-wrapper">
-          <svg viewBox="0 0 24 24">
-            <path
-              d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"
-              stroke-linecap="round" />
-          </svg>
+        <div class="service-card">
+          <div class="service-icon-wrap">⚙️</div>
+          <h3>Automation &amp; AI Solutions</h3>
+          <p>Streamline repetitive workflows and embed deep analytical processing engines.</p>
+          <a href="services.html#ai" class="service-link">Learn More →</a>
         </div>
-        <h3>Automation & AI</h3>
-        <p>Optimize workflows and minimize manual errors by implementing smart LLM pipelines and operations scripts.</p>
-      </div>
-
-      <div class="service-card">
-        <div class="icon-wrapper">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
+        <div class="service-card">
+          <div class="service-icon-wrap">📊</div>
+          <h3>Data Engineering &amp; Analysis</h3>
+          <p>Turn raw, messy data into clean, functional visual business intelligence metrics.</p>
+          <a href="services.html#data" class="service-link">Learn More →</a>
         </div>
-        <h3>Analytics & Security</h3>
-        <p>Deep-dive business intelligence metrics combined with proactive threat modeling and security compliance.</p>
+        <div class="service-card">
+          <div class="service-icon-wrap">🔒</div>
+          <h3>Cybersecurity Services</h3>
+          <p>Hardened data structures, routine threat architecture verification, and compliance management.</p>
+          <a href="services.html#cyber" class="service-link">Learn More →</a>
+        </div>
       </div>
     </div>
   </section>
+
+  <footer>
+    <p>© 2026 Duabo Hub Tech Solutions. All rights reserved.</p>
+  </footer>
 
   <script>
-    const cards = document.querySelectorAll('.service-card');
-    cards.forEach(card => {
-      card.addEventListener('mousemove', e => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--x', `${x}px`);
-        card.style.setProperty('--y', `${y}px`);
-      });
+    const html = document.documentElement;
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const curr = html.getAttribute('data-theme');
+      const next = curr === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
     });
   </script>
 </body>
