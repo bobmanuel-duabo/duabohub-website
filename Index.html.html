@@ -10,11 +10,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap"
     rel="stylesheet">
   <style>
     /* ═══════════════════════════════════════════
-       DESIGN TOKENS
+       DESIGN TOKENS (BRIGHTER, PREMIUM DARK)
     ═══════════════════════════════════════════ */
     :root {
       --gold: #C8981F;
@@ -25,8 +25,9 @@
       --radius-lg: 16px;
       --nav-h: 72px;
 
-      --bg-dark: #0A0A0C;
-      --bg-card: #111114;
+      /* Lifted the darkness from pitch black to a rich tech-navy charcoal */
+      --bg-dark: #0E131F;
+      --bg-card: #171E2E;
       --text-main: #F2F0EC;
       --text-muted: #A8A4A0;
       --font-main: 'Plus Jakarta Sans', sans-serif;
@@ -51,6 +52,10 @@
       color: var(--text-main);
       line-height: 1.65;
       overflow-x: hidden;
+      /* Subtle overall glow effect in the background */
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(200, 152, 31, 0.03) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(200, 152, 31, 0.03) 0%, transparent 40%);
     }
 
     a {
@@ -69,7 +74,7 @@
     }
 
     /* ═══════════════════════════════════════════
-       NAVIGATION
+       NAVIGATION (BOLDER LOGO)
     ═══════════════════════════════════════════ */
     .navbar {
       display: flex;
@@ -81,20 +86,24 @@
       height: var(--nav-h);
       top: 0;
       z-index: 1000;
-      background: rgba(10, 10, 12, 0.85);
+      background: rgba(14, 19, 31, 0.85);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
 
     .logo {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.5rem;
-      letter-spacing: 0.04em;
+      font-family: var(--font-main);
+      font-size: 1.6rem;
+      font-weight: 800;
+      /* Ultra Bold */
+      letter-spacing: -0.02em;
       color: var(--gold);
+      text-shadow: 0 2px 10px rgba(200, 152, 31, 0.2);
     }
 
     .logo span {
       color: var(--text-main);
+      font-weight: 800;
     }
 
     .nav-links {
@@ -107,9 +116,11 @@
       font-weight: 600;
       color: var(--text-muted);
       transition: color 0.3s ease;
+      position: relative;
     }
 
-    .nav-links a:hover {
+    .nav-links a:hover,
+    .nav-links a.active {
       color: var(--gold-light);
     }
 
@@ -141,7 +152,7 @@
       display: flex;
       align-items: center;
       padding-top: var(--nav-h);
-      background: radial-gradient(circle at 85% 30%, var(--gold-dim) 0%, transparent 60%);
+      background: radial-gradient(circle at 85% 30%, rgba(200, 152, 31, 0.12) 0%, transparent 55%);
     }
 
     .hero-content {
@@ -232,8 +243,10 @@
     ═══════════════════════════════════════════ */
     .services {
       padding: 8rem 0;
-      background: #111114;
+      background: #151C2C;
+      /* Brighter section breakdown color */
       border-top: 1px solid rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
     }
 
     .section-header {
@@ -274,6 +287,7 @@
     .service-card:hover {
       transform: translateY(-5px);
       border-color: rgba(200, 152, 31, 0.3);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
     }
 
     .service-icon {
@@ -323,7 +337,7 @@
     .project-image-placeholder {
       width: 100%;
       height: 240px;
-      background: linear-gradient(135deg, #18181c 0%, #0A0A0C 100%);
+      background: linear-gradient(135deg, #131A26 0%, #0E131F 100%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -359,11 +373,11 @@
     }
 
     /* ═══════════════════════════════════════════
-       CONTACT & FOOTER
+       CONTACT SECTION
     ═══════════════════════════════════════════ */
     .contact {
       padding: 8rem 0;
-      background: #111114;
+      background: #151C2C;
       border-top: 1px solid rgba(255, 255, 255, 0.03);
     }
 
@@ -443,7 +457,7 @@
     .form-group select,
     .form-group textarea {
       width: 100%;
-      background: #18181c;
+      background: #1B2335;
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
@@ -465,6 +479,41 @@
       cursor: pointer;
     }
 
+    /* ═══════════════════════════════════════════
+       FLOATING WHATSAPP BUTTON
+    ═══════════════════════════════════════════ */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: #25D366;
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+      z-index: 9999;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1) translateY(-4px);
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6);
+      background-color: #20ba5a;
+    }
+
+    .whatsapp-float svg {
+      width: 32px;
+      height: 32px;
+      fill: currentColor;
+    }
+
+    /* ═══════════════════════════════════════════
+       FOOTER & RESPONSIVENESS
+    ═══════════════════════════════════════════ */
     .footer {
       text-align: center;
       padding: 3rem 0;
@@ -474,9 +523,6 @@
       font-size: 0.9rem;
     }
 
-    /* ═══════════════════════════════════════════
-       RESPONSIVENESS
-    ═══════════════════════════════════════════ */
     @media (max-width: 900px) {
       .contact-container {
         grid-template-columns: 1fr;
@@ -498,6 +544,13 @@
       .cta-group {
         flex-direction: column;
       }
+
+      .whatsapp-float {
+        bottom: 20px;
+        right: 20px;
+        width: 52px;
+        height: 52px;
+      }
     }
   </style>
 </head>
@@ -507,7 +560,7 @@
   <nav class="navbar">
     <div class="logo">Duabo <span>Hub</span></div>
     <ul class="nav-links">
-      <li><a href="#home">Home</a></li>
+      <li><a href="#home" class="active">Home</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#portfolio">Our Work</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -666,9 +719,32 @@
     </div>
   </section>
 
+  <a href="https://wa.me/2348032546331" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 448 512">
+      <path
+        d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z" />
+    </svg>
+  </a>
+
   <footer class="footer">
     <p>&copy; 2026 Duabo Hub Tech Solutions. All rights reserved.</p>
   </footer>
+
+  <script>
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    const activeObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navLinks.forEach(a => a.classList.remove('active'));
+          const active = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { threshold: 0.45 });
+    sections.forEach(s => activeObs.observe(s));
+  </script>
 
 </body>
 
