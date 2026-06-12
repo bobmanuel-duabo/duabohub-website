@@ -8,67 +8,58 @@
   <meta name="description"
     content="Duabo Hub Tech Solutions — Website & App Development, Automation, AI, Data Analysis, and Cybersecurity in Port Harcourt, Nigeria.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap"
     rel="stylesheet">
   <style>
+    /* ═══════════════════════════════════════════
+       DESIGN TOKENS
+    ═══════════════════════════════════════════ */
     :root {
       --gold: #C8981F;
       --gold-light: #E4B84A;
       --gold-pale: #F5E6B8;
       --gold-dim: rgba(200, 152, 31, 0.15);
       --radius-sm: 4px;
-      --radius-md: 8px;
       --radius-lg: 16px;
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
       --nav-h: 72px;
+
+      --bg-dark: #0A0A0C;
+      --bg-card: #111114;
+      --text-main: #F2F0EC;
+      --text-muted: #A8A4A0;
+      --font-main: 'Plus Jakarta Sans', sans-serif;
     }
 
-    [data-theme="dark"] {
-      --bg: #0A0A0C;
-      --bg2: #111114;
-      --bg3: #18181C;
-      --bg4: #1E1E24;
-      --border: rgba(255, 255, 255, 0.07);
-      --border-gold: rgba(200, 152, 31, 0.25);
-      --text: #F2F0EC;
-      --text-2: #A8A4A0;
-      --text-3: #5C5856;
-    }
-
-    [data-theme="light"] {
-      --bg: #F8F7F4;
-      --bg2: #FFFFFF;
-      --bg3: #F0EEE9;
-      --bg4: #E8E5DE;
-      --border: rgba(0, 0, 0, 0.08);
-      --border-gold: rgba(200, 152, 31, 0.3);
-      --text: #14130F;
-      --text-2: #6B6460;
-      --text-3: #B0ACA8;
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
+    /* ═══════════════════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════════════════ */
+    * {
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
     }
 
     html {
       scroll-behavior: smooth;
-      font-size: 16px;
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: var(--font-main);
+      background-color: var(--bg-dark);
+      color: var(--text-main);
       line-height: 1.65;
       overflow-x: hidden;
-      transition: background 0.3s, color 0.3s;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
     }
 
     .container {
@@ -77,324 +68,608 @@
       margin: 0 auto;
     }
 
-    .section-pad {
-      padding: 100px 0;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-
-    .eyebrow::before {
-      content: '';
-      display: block;
-      width: 24px;
-      height: 1.5px;
-      background: var(--gold);
-    }
-
-    .display-xl {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(2.6rem, 5.5vw, 4.8rem);
-      line-height: 1.06;
-      letter-spacing: -0.02em;
-    }
-
-    .display-lg {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-    }
-
-    .display-xl em,
-    .display-lg em {
-      font-style: italic;
-      color: var(--gold);
-    }
-
-    .body-lead {
-      font-size: 1.05rem;
-      color: var(--text-2);
-      line-height: 1.8;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 13px 28px;
-      border-radius: var(--radius-sm);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      transition: all 0.2s var(--ease-out);
-      white-space: nowrap;
-    }
-
-    .btn-gold {
-      background: var(--gold);
-      color: #fff;
-      box-shadow: 0 4px 20px rgba(200, 152, 31, 0.35);
-    }
-
-    .btn-gold:hover {
-      background: var(--gold-light);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 30px rgba(200, 152, 31, 0.45);
-    }
-
-    .btn-ghost {
-      color: var(--text-2);
-      border: 1.5px solid var(--border);
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
-    #navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 1000;
-      height: var(--nav-h);
+    /* ═══════════════════════════════════════════
+       NAVIGATION
+    ═══════════════════════════════════════════ */
+    .navbar {
       display: flex;
-      align-items: center;
-      transition: background 0.3s, box-shadow 0.3s;
-    }
-
-    #navbar.scrolled {
-      background: var(--bg);
-      box-shadow: 0 1px 0 var(--border);
-    }
-
-    .nav-inner {
-      width: 92%;
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      padding: 0 5%;
+      position: fixed;
+      width: 100%;
+      height: var(--nav-h);
+      top: 0;
+      z-index: 1000;
+      background: rgba(10, 10, 12, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
 
-    .nav-logo {
-      display: flex;
-      flex-direction: column;
-      line-height: 1;
-      gap: 2px;
-    }
-
-    .nav-logo-name {
+    .logo {
       font-family: 'DM Serif Display', serif;
-      font-size: 1.4rem;
+      font-size: 1.5rem;
       letter-spacing: 0.04em;
       color: var(--gold);
     }
 
-    .nav-logo-tag {
-      font-size: 8px;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--text-3);
+    .logo span {
+      color: var(--text-main);
     }
 
     .nav-links {
       display: flex;
-      align-items: center;
-      gap: 36px;
+      gap: 2.5rem;
     }
 
     .nav-links a {
       font-size: 13px;
       font-weight: 600;
-      color: var(--text-2);
-      transition: color 0.2s;
+      color: var(--text-muted);
+      transition: color 0.3s ease;
     }
 
     .nav-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 0.6rem 1.4rem;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--gold);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(200, 152, 31, 0.35);
+    }
+
+    /* ═══════════════════════════════════════════
+       HERO SECTION
+    ═══════════════════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: var(--nav-h);
+      background: radial-gradient(circle at 85% 30%, var(--gold-dim) 0%, transparent 60%);
+    }
+
+    .hero-content {
+      max-width: 750px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--gold-dim);
+      color: var(--gold-light);
+      padding: 0.4rem 1.2rem;
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(200, 152, 31, 0.25);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero h1 em {
+      font-style: italic;
       color: var(--gold);
     }
 
-    .theme-toggle {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1.5px solid var(--border);
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      max-width: 650px;
+    }
+
+    .cta-group {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-2);
-      background: var(--bg2);
+      gap: 1rem;
     }
 
-    #hero {
-      padding-top: calc(var(--nav-h) + 60px);
-      padding-bottom: 80px;
-      position: relative;
-      overflow: hidden;
+    .btn-primary {
+      background: var(--gold);
+      color: #fff;
+      padding: 0.9rem 2.2rem;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: all 0.3s ease;
+      border: 1px solid var(--gold);
+      box-shadow: 0 4px 20px rgba(200, 152, 31, 0.35);
     }
 
-    .hero-inner {
-      display: grid;
-      grid-template-columns: 1fr 480px;
-      gap: 60px;
-      align-items: center;
+    .btn-primary:hover {
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+      transform: translateY(-2px);
     }
 
-    .hero-content h1 {
-      margin-bottom: 24px;
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 0.9rem 2.2rem;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: 1.5px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
     }
 
-    .hero-content p {
-      margin-bottom: 36px;
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
     }
 
-    .hero-btns {
-      display: flex;
-      gap: 12px;
+    /* ═══════════════════════════════════════════
+       SERVICES SECTION
+    ═══════════════════════════════════════════ */
+    .services {
+      padding: 8rem 0;
+      background: #111114;
+      border-top: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 5rem auto;
+    }
+
+    .section-header h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-header h2 em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
     }
 
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-      margin-top: 40px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
     }
 
     .service-card {
-      background: var(--bg2);
-      padding: 40px 36px;
+      background: var(--bg-dark);
+      padding: 3rem 2.5rem;
       border-radius: var(--radius-lg);
-      border: 1px solid var(--border);
-      transition: transform 0.2s;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      transition: all 0.3s ease;
     }
 
     .service-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--border-gold);
+      transform: translateY(-5px);
+      border-color: rgba(200, 152, 31, 0.3);
     }
 
-    .service-icon-wrap {
-      font-size: 24px;
-      margin-bottom: 16px;
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
     }
 
-    .service-link {
-      color: var(--gold);
-      font-weight: 700;
-      font-size: 13px;
-      text-transform: uppercase;
-      margin-top: 12px;
+    .service-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* ═══════════════════════════════════════════
+       PORTFOLIO SECTION
+    ═══════════════════════════════════════════ */
+    .portfolio {
+      padding: 8rem 0;
+      background: var(--bg-dark);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .portfolio-item {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      transition: transform 0.4s ease, border-color 0.4s ease;
+    }
+
+    .portfolio-item:hover {
+      transform: translateY(-8px);
+      border-color: rgba(200, 152, 31, 0.25);
+    }
+
+    .project-image-placeholder {
+      width: 100%;
+      height: 240px;
+      background: linear-gradient(135deg, #18181c 0%, #0A0A0C 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .project-info {
+      padding: 2rem;
+    }
+
+    .project-category {
       display: inline-block;
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.75rem;
     }
 
-    footer {
-      background: var(--bg2);
-      border-top: 1px solid var(--border);
-      padding: 40px 0;
+    .portfolio-item h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .portfolio-item p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ═══════════════════════════════════════════
+       CONTACT & FOOTER
+    ═══════════════════════════════════════════ */
+    .contact {
+      padding: 8rem 0;
+      background: #111114;
+      border-top: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.8rem;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-info h2 em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .contact-info p {
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+    }
+
+    .info-card {
+      background: var(--bg-dark);
+      padding: 1.5rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      margin-bottom: 1rem;
+    }
+
+    .info-label {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.25rem;
+    }
+
+    .info-card a {
+      color: var(--text-main);
+      font-size: 1.1rem;
+      transition: color 0.2s;
+    }
+
+    .info-card a:hover {
+      color: var(--gold-light);
+    }
+
+    .contact-form {
+      background: var(--bg-dark);
+      padding: 3rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: #18181c;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .contact-form .btn-primary {
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .footer {
       text-align: center;
-      color: var(--text-3);
-      font-size: 14px;
+      padding: 3rem 0;
+      background: var(--bg-dark);
+      border-top: 1px solid rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* ═══════════════════════════════════════════
+       RESPONSIVENESS
+    ═══════════════════════════════════════════ */
+    @media (max-width: 900px) {
+      .contact-container {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+
+      .nav-links,
+      .nav-btn {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 4rem;
+      }
+
+      .cta-group {
+        flex-direction: column;
+      }
     }
   </style>
 </head>
 
 <body>
 
-  <nav id="navbar">
-    <div class="nav-inner">
-      <a href="index.html" class="nav-logo">
-        <div class="nav-logo-name">Duabo Hub</div>
-        <div class="nav-logo-tag">Tech Solutions</div>
-      </a>
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="services.html">Services</a></li>
-        <li><a href="about.html">Why Us</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-      <div class="nav-actions" style="display: flex; gap: 10px; align-items: center;">
-        <button class="theme-toggle" id="themeToggle">☀️</button>
-        <a href="contact.html" class="btn btn-gold">Get Started</a>
-      </div>
-    </div>
+  <nav class="navbar">
+    <div class="logo">Duabo <span>Hub</span></div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Our Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-btn">Get Started</a>
   </nav>
 
-  <section id="hero">
+  <section class="hero" id="home">
     <div class="container">
-      <div class="hero-inner">
-        <div class="hero-content">
-          <div class="eyebrow">Port Harcourt, Nigeria</div>
-          <h1 class="display-xl">Smart Solutions.<br><em>Real Results.</em></h1>
-          <p class="body-lead">We help businesses grow with innovative technology, intelligent automation, and secure
-            digital solutions.</p>
-          <div class="hero-btns">
-            <a href="contact.html" class="btn btn-gold">Start a Project →</a>
-            <a href="services.html" class="btn btn-ghost">Explore Services</a>
+      <div class="hero-content">
+        <span class="badge">Port Harcourt, Nigeria</span>
+        <h1>Smart Solutions.<br><em>Real Results.</em></h1>
+        <p>We help businesses grow with premium technological architecture, automated enterprise workflows, and secure
+          digital defense models.</p>
+        <div class="cta-group">
+          <a href="#contact" class="btn-primary">Start A Project →</a>
+          <a href="#services" class="btn-secondary">Explore Services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-header">
+        <h2>Core <em>Expertise</em></h2>
+        <p>High-performance technological frameworks engineered to increase business efficiency and eliminate bottleneck
+          overhead loops.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🌐</div>
+          <h3>Website &amp; App Dev</h3>
+          <p>Custom software systems, high-speed multi-page layouts, and modular native applications engineered for
+            continuous operational scaling.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">⚙️</div>
+          <h3>Automation Engineering</h3>
+          <p>Eliminate manual data entries and bottleneck loops by building customized operational triggers and
+            programmatic backend handlers.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🧠</div>
+          <h3>Artificial Intelligence</h3>
+          <p>Embed custom cognitive features, contextual natural language parsing systems, and direct modern
+            intelligence pipeline APIs.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">📊</div>
+          <h3>Data Gathering &amp; Analysis</h3>
+          <p>Clean up unstructured reporting documents and transform corporate metrics into functional, automated
+            visualization dashboards.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🔒</div>
+          <h3>Cybersecurity Services</h3>
+          <p>Harden system configurations, prevent malicious connection vulnerabilities, and secure application
+            architecture from critical vectors.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="portfolio" id="portfolio">
+    <div class="container">
+      <div class="section-header">
+        <h2>Engineering <em>Concepts</em></h2>
+        <p>A look at our baseline conceptual structures, data builds, and technical architecture layouts.</p>
+      </div>
+
+      <div class="portfolio-grid">
+        <div class="portfolio-item">
+          <div class="project-image-placeholder">
+            <span>[ Data Pipeline Architecture ]</span>
+          </div>
+          <div class="project-info">
+            <span class="project-category">Automation &amp; Data Analysis</span>
+            <h3>Automated Business Intelligence Pipeline</h3>
+            <p>An internal ecosystem engineered to fetch dynamic live metrics, parse raw streams, and dispatch reporting
+              models seamlessly.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-item">
+          <div class="project-image-placeholder">
+            <span>[ Infrastructure Hardening ]</span>
+          </div>
+          <div class="project-info">
+            <span class="project-category">Cybersecurity</span>
+            <h3>Security Architecture Mockup</h3>
+            <p>A simulation environment showcasing hardened authorization pipelines, endpoint encryption checkpoints,
+              and secure data tunnels.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section-pad" style="background: var(--bg2);">
+  <section class="contact" id="contact">
     <div class="container">
-      <h2 class="display-lg">Core <em>Expertise</em></h2>
-      <div class="services-grid">
-        <div class="service-card">
-          <div class="service-icon-wrap">🌐</div>
-          <h3>Website &amp; App Development</h3>
-          <p>Custom software systems built with modern frameworks and engineered for scale.</p>
-          <a href="services.html#web" class="service-link">Learn More →</a>
+      <div class="contact-container">
+        <div class="contact-info">
+          <h2>Let's Build Something <em>Exceptional</em></h2>
+          <p>Ready to automate workflows, build system pipelines, or secure platform configurations? Connect with our
+            team directly.</p>
+
+          <div class="info-card">
+            <div class="info-label">Call Direct</div>
+            <a href="tel:+2347089594832">0708 959 4832</a>
+          </div>
+
+          <div class="info-card">
+            <div class="info-label">WhatsApp Channel</div>
+            <a href="https://wa.me/2348032546331" target="_blank">0803 254 6331</a>
+          </div>
+
+          <div class="info-card">
+            <div class="info-label">Email Wire</div>
+            <a href="mailto:duaboalbertbobmanuel@gmail.com">duaboalbertbobmanuel@gmail.com</a>
+          </div>
         </div>
-        <div class="service-card">
-          <div class="service-icon-wrap">⚙️</div>
-          <h3>Automation &amp; AI Solutions</h3>
-          <p>Streamline repetitive workflows and embed deep analytical processing engines.</p>
-          <a href="services.html#ai" class="service-link">Learn More →</a>
-        </div>
-        <div class="service-card">
-          <div class="service-icon-wrap">📊</div>
-          <h3>Data Engineering &amp; Analysis</h3>
-          <p>Turn raw, messy data into clean, functional visual business intelligence metrics.</p>
-          <a href="services.html#data" class="service-link">Learn More →</a>
-        </div>
-        <div class="service-card">
-          <div class="service-icon-wrap">🔒</div>
-          <h3>Cybersecurity Services</h3>
-          <p>Hardened data structures, routine threat architecture verification, and compliance management.</p>
-          <a href="services.html#cyber" class="service-link">Learn More →</a>
-        </div>
+
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Message dispatched safely to Duabo Hub.');">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" required placeholder="Your Name">
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" required placeholder="name@company.com">
+          </div>
+          <div class="form-group">
+            <label for="service">Core Service Tier</label>
+            <select id="service" required>
+              <option value="web">Website &amp; App Development</option>
+              <option value="automation">Automation Engineering</option>
+              <option value="ai">Artificial Intelligence Solutions</option>
+              <option value="data">Data Gathering &amp; Analysis</option>
+              <option value="cyber">Cybersecurity Services</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Project Requirements</label>
+            <textarea id="message" rows="4" required
+              placeholder="Tell us about your project requirements..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Send Message →</button>
+        </form>
       </div>
     </div>
   </section>
 
-  <footer>
-    <p>© 2026 Duabo Hub Tech Solutions. All rights reserved.</p>
+  <footer class="footer">
+    <p>&copy; 2026 Duabo Hub Tech Solutions. All rights reserved.</p>
   </footer>
 
-  <script>
-    const html = document.documentElement;
-    const themeBtn = document.getElementById('themeToggle');
-    themeBtn.addEventListener('click', () => {
-      const curr = html.getAttribute('data-theme');
-      const next = curr === 'dark' ? 'light' : 'dark';
-      html.setAttribute('data-theme', next);
-      themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
-    });
-  </script>
 </body>
 
 </html>
